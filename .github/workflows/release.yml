@@ -1,0 +1,25 @@
+name: Release AEON Engine
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      
+      - name: Set up Rust
+        uses: dtolnay/rust-toolchain@stable
+        
+      - name: Build and Package
+        run: bash scripts/package-macos.sh
+        
+      - name: Create Release
+        uses: softprops/action-gh-release@v1
+        with:
+          files: aeon-engine-macos.dmg
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

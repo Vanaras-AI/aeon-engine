@@ -1,0 +1,13 @@
+# Rust
+/target
+Cargo.lock
+
+# OS X
+.DS_Store
+
+# Build Artifacts
+*.dmg
+
+# Environment
+.env
+.env.local
